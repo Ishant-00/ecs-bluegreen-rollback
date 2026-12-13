@@ -2,9 +2,9 @@ terraform {
   required_version = ">= 1.10"
 
   backend "s3" {
-    bucket       = "uc13-tfstate-964248087692"
+    bucket       = "uc13-tfstate-613821466151"
     key          = "uc13/terraform.tfstate"
-    region       = "ap-south-1"
+    region       = "ap-southeast-2"
     use_lockfile = true
     encrypt      = true
   }

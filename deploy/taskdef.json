@@ -4,8 +4,8 @@
   "requiresCompatibilities": ["FARGATE"],
   "cpu": "256",
   "memory": "512",
-  "executionRoleArn": "arn:aws:iam::964248087692:role/uc13-ecs-exec",
-  "taskRoleArn": "arn:aws:iam::964248087692:role/uc13-ecs-task",
+  "executionRoleArn": "arn:aws:iam::613821466151:role/uc13-ecs-exec",
+  "taskRoleArn": "arn:aws:iam::613821466151:role/uc13-ecs-task",
   "containerDefinitions": [
     {
       "name": "app",
@@ -20,7 +20,7 @@
         "logDriver": "awslogs",
         "options": {
           "awslogs-group": "/ecs/uc13",
-          "awslogs-region": "ap-south-1",
+          "awslogs-region": "ap-southeast-2",
           "awslogs-stream-prefix": "app"
         }
       }
