@@ -1,0 +1,21 @@
+version: 0.2
+phases:
+  install:
+    commands:
+      - curl -sfL https://raw.githubusercontent.com/aquasecurity/trivy/main/contrib/install.sh | sh -s -- -b /usr/local/bin
+  pre_build:
+    commands:
+      - aws ecr get-login-password --region $AWS_DEFAULT_REGION | docker login --username AWS --password-stdin ${ECR_REPO_URI%%/*}
+      - IMAGE_TAG=$(echo $CODEBUILD_RESOLVED_SOURCE_VERSION | cut -c1-7)
+  build:
+    commands:
+      - docker build -t $ECR_REPO_URI:$IMAGE_TAG ./app
+      - trivy image --exit-code 1 --severity HIGH,CRITICAL --ignore-unfixed $ECR_REPO_URI:$IMAGE_TAG
+      - docker push $ECR_REPO_URI:$IMAGE_TAG
+      - printf '{"ImageURI":"%s"}' "$ECR_REPO_URI:$IMAGE_TAG" > imageDetail.json
+      - cp deploy/appspec.yaml deploy/taskdef.json .
+artifacts:
+  files:
+    - imageDetail.json
+    - appspec.yaml
+    - taskdef.json
